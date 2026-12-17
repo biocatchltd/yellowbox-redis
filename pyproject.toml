@@ -17,7 +17,7 @@ async-timeout = { version = ">=4.0.3", python = "<3.11" }
 [tool.poetry.group.dev.dependencies]
 ruff = ">=0.0.267"
 # pytest-asyncio 0.21 (same pin as yellowbox-kraft) reads a private pytest API removed in pytest 9.
-pytest = ">=7,<9"
+pytest = ">=7,<10"
 pytest-cov = "*"
 mypy = ">=1"
 pytest-asyncio = "^0.21.0"
