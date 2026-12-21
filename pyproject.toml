@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "yellowbox-redis"
-version = "0.1.0"
+version = "0.1.1"
 description = "Yellowbox service that runs Redis for black-box tests"
 authors = ["biocatch ltd"]
 license = "MIT"

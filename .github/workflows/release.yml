@@ -28,7 +28,7 @@ jobs:
         GIT_VER=${{ github.event.release.tag_name }}
         echo git "$GIT_VER"
         [[ "$TOML_VER" == "$GIT_VER" ]]
-        echo "__version__ = \"$GIT_VER\"" > yellowbox_kraft/_version.py
+        echo "__version__ = \"$GIT_VER\"" > yellowbox_redis/_version.py
     - name: Publish
       env:
         PYPI_USERNAME: ${{ secrets.pypi_user }}
