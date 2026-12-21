@@ -7,12 +7,10 @@ license = "MIT"
 readme = "readme.md"
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.14"
 # RedisService forwards container_create_kwargs, added to Yellowbox in 0.8.6.
 yellowbox = ">=0.8.6"
 redis = ">=3.3.0"
-# redis-py imports async-timeout on Python <3.11. Same floor as Yellowbox's redis extra.
-async-timeout = { version = ">=4.0.3", python = "<3.11" }
 
 [tool.poetry.group.dev.dependencies]
 ruff = ">=0.0.267"
@@ -57,10 +55,14 @@ raises-require-match-for = []
     "B011", # assert false
 ]
 
-[tool.ruff.lint.pyupgrade]
-# Preserve types, even if a file imports `from __future__ import annotations`.
-keep-runtime-typing = true
-
 [tool.coverage.report]
 precision = 2
 exclude_lines = ["pragma: no cover", "raise NotImplementedError", "raise NotImplemented", "if TYPE_CHECKING:", "@overload"]
+
+[tool.mypy]
+ignore_missing_imports = true
+strict_optional = false
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
