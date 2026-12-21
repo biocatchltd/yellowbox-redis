@@ -27,7 +27,6 @@ jobs:
       - name: Install dependencies
         run: poetry install --no-interaction
       - name: Lint
-        if: matrix.python-version == '3.14'
         run: poetry run sh scripts/lint.sh
       - name: Tests
         run: poetry run sh scripts/coverage.sh
